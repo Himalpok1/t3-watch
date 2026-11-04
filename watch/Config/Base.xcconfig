@@ -1,0 +1,9 @@
+// Public defaults, enough to build for the simulator from a fresh clone.
+// To run on a real watch, copy ../Config.local.xcconfig.example to ../Config.local.xcconfig.
+// `//` starts a comment in xcconfig, so the URL's slashes are split with $().
+T3_HELPER_BASE_URL = http:/$()/127.0.0.1:8787
+T3_BUNDLE_ID = com.example.t3watch
+PRODUCT_BUNDLE_IDENTIFIER = $(T3_BUNDLE_ID)
+DEVELOPMENT_TEAM =
+
+#include? "../Config.local.xcconfig"

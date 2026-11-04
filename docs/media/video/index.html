@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>T3 Watch explainer</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:JBM;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{margin:0;background:#000}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#090A0D;font-family:Inter;color:#F4F5F7;transform-origin:0 0}
+.bg{position:absolute;inset:0;background:radial-gradient(1100px 760px at 50% 8%,#1C2028 0,rgba(28,32,40,0) 70%),radial-gradient(900px 700px at 86% 72%,rgba(126,234,60,.055) 0,rgba(0,0,0,0) 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:48px 48px}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%)}
+.layer{position:absolute;inset:0;opacity:0}
+.txt{position:absolute;left:132px;top:0;width:880px;opacity:0}
+.lab{font:400 26px JBM;letter-spacing:.14em;color:#B9F558;text-transform:uppercase;margin-bottom:26px}
+.h{font-weight:680;font-size:86px;line-height:1.06;letter-spacing:-.028em}
+.s{font-weight:430;font-size:40px;line-height:1.3;color:#AEB3BE;margin-top:30px;letter-spacing:-.008em}
+.watch{position:absolute;width:640px;height:808px;left:0;top:0;transform-origin:50% 50%}
+.strap{position:absolute;left:92px;width:456px;height:420px;background:linear-gradient(90deg,#14161B,#22252C 50%,#14161B)}
+.strap.t{top:-400px;border-radius:40px 40px 0 0}.strap.b{bottom:-400px;border-radius:0 0 40px 40px}
+.case{position:absolute;inset:0;border-radius:148px;background:linear-gradient(145deg,#4A4E57,#23252B 42%,#191B20);box-shadow:0 0 0 2px rgba(255,255,255,.07) inset,0 50px 120px rgba(0,0,0,.65)}
+.crown{position:absolute;right:-20px;top:250px;width:30px;height:112px;border-radius:9px;background:repeating-linear-gradient(0deg,#3B3E46 0 5px,#23252B 5px 10px)}
+.side{position:absolute;right:-10px;top:438px;width:14px;height:150px;border-radius:7px;background:#2B2E35}
+.screen{position:absolute;left:25px;top:45px;width:590px;height:718px;border-radius:112px;background:#000;overflow:hidden}
+.shot{position:absolute;left:0;top:0;width:590px;height:718px;opacity:0}
+.tap{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.75);opacity:0}
+.mark{position:absolute;border:4px solid #B9F558;border-radius:18px;opacity:0;box-shadow:0 0 30px rgba(185,245,88,.35)}
+.center{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.term{font:400 40px JBM;color:#B9F558}
+.icon{position:absolute;border-radius:50%;box-shadow:0 0 150px rgba(150,240,70,.28)}
+.node{position:absolute;width:350px;height:200px;margin-left:-175px;margin-top:-100px;border-radius:28px;background:#171A20;border:1.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.node b{font-weight:640;font-size:42px;letter-spacing:-.015em}.node i{font:400 25px JBM;color:#8E939E;margin-top:12px}
+.edge{position:absolute;height:5px;background:#3A3E48;border-radius:3px;opacity:0;transform-origin:0 50%}
+.elab{position:absolute;font:400 27px JBM;color:#B9F558;text-align:center;opacity:0;width:420px;margin-left:-210px}
+.dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#B9F558;box-shadow:0 0 22px #B9F558;opacity:0}
+.row{position:absolute;left:280px;width:1360px;height:92px;border-radius:22px;background:#15181E;border:1.5px solid rgba(255,255,255,.09);display:flex;align-items:center;padding:0 34px;gap:28px;font-size:38px;font-weight:520;letter-spacing:-.01em;opacity:0}
+.row svg{flex:none}
+.row.warn{background:rgba(255,160,50,.1);border-color:rgba(255,160,50,.42);color:#FFD9A8}
+.win{position:absolute;left:130px;top:226px;width:1660px;height:640px;border-radius:26px;background:#101217;border:1.5px solid rgba(255,255,255,.12);padding:36px 48px;font:400 33px/1.56 JBM;white-space:pre;overflow:hidden}
+.mini{position:absolute;top:0;width:360px;text-align:center;opacity:0}
+.mini .watch{position:relative;transform:scale(.58);transform-origin:50% 0;left:-140px}
+.mini .strap{display:none}
+.mini .cap{position:absolute;left:0;right:0;top:486px}
+.mini .sub{position:absolute;left:-16px;right:-16px;top:542px}
+.mini .cap{font-size:44px;font-weight:640;letter-spacing:-.015em}
+.mini .sub{font-size:31px;color:#AEB3BE;line-height:1.25}
+</style></head><body>
+<div id="stage">
+<div class="bg"></div><div class="grid"></div>
+<div id="root"></div>
+<div class="vig"></div>
+</div>
+<script>
+/* BEAT SHEET (seconds). Silent film: on-screen text carries the story.
+   0    hook: an agent is waiting, you are away
+   7    reveal: icon, name
+   12   threads list
+   19   approve flow (command, confirm, back to list)
+   31   blocked request
+   38   question flow
+   46   reply by voice
+   55   start a thread
+   66   add a project
+   72   four controls
+   81   complication
+   87.5 how it works
+   101  safety
+   112  install
+   127  end card */
+const VIDEO={w:1920,h:1080,duration:133};window.VIDEO=VIDEO;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>(x=clamp(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const out=x=>1-Math.pow(1-clamp(x),3);
+const lerp=(a,b,k)=>a+(b-a)*k;const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const kf=keys=>t=>{if(t<=keys[0][0])return keys[0][1];for(let i=1;i<keys.length;i++){const[a,va]=keys[i-1],[b,vb]=keys[i];if(t<=b)return lerp(va,vb,ease((t-a)/(b-a)))}return keys[keys.length-1][1]};
+const root=document.getElementById('root');
+const el=(cls,parent=root,html='')=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;parent.appendChild(d);return d};
+const vis=(t,a,b,f=.38)=>Math.min(out(seg(t,a,a+f)),1-seg(t,b-f*.7,b));
+const SRC=n=>`../../screenshots/${n}.png`;
+
+/* ---------- left-column text ---------- */
+const TXT=[
+ [12,19,'Threads','See every thread at a glance.','What needs you, what’s running, what failed.'],
+ [19,24.6,'Approvals','Read the exact command.','You see what the agent wants to run before you answer.'],
+ [24.6,28.2,'Approvals','A second tap confirms.','Every answer re-checks that the request is still pending.'],
+ [28.2,31,'Approvals','The agent carries on.','And so do you.'],
+ [31,38,'Guardrails','Risky requests stay on your phone.','Approve is refused for safety checks, and for anything too long to show in full. Decline always works.'],
+ [38,46,'Questions','Answer its questions.','Pick an option, check your answers, send.'],
+ [46,50.2,'Replies','Reply by voice.','Speak, scribble or type.'],
+ [50.2,55,'Replies','Read back before it’s sent.','So a mishearing gets caught. You’re warned if the agent has full access.'],
+ [55,66,'New threads','Start work from anywhere.','Pick a project, speak a prompt, choose its access.'],
+ [66,72,'Projects','Add projects too.','A new folder, an existing folder, or a GitHub clone.'],
+ [81,87.5,'Complication','Right on your watch face.','A count of what needs you, in any slot or the Smart Stack.'],
+].map(([a,b,l,h,s])=>({a,b,e:el('txt',root,`<div class=lab>${l}</div><div class=h>${h}</div><div class=s>${s}</div>`)}));
+
+/* ---------- the watch ---------- */
+function makeWatch(parent){const w=el('watch',parent,`<div class="strap t"></div><div class="strap b"></div><div class=case></div><div class=crown></div><div class=side></div><div class=screen></div>`);return w}
+const main=makeWatch(root);const scr=main.querySelector('.screen');
+// [time, screenshot, tap x, tap y in native screenshot pixels: where the finger lands just before this shot]
+const SHOTS=[
+ [12,'threads'],[19,'approval',210,448],[24.6,'confirm',175,490],[28.2,'after-approve',211,428],
+ [31,'blocked'],[38,'question'],[42.4,'question-review',170,335],
+ [46,'thread-detail'],[50.2,'reply-review',210,293],
+ [55,'list-actions'],[57.4,'new-thread-project',90,190],[59.8,'new-thread',190,441],[62.2,'new-thread-start',210,300],[64.4,'new-thread-started',180,374],
+ [66,'add-project'],[69,'clone',210,439],[81,'complication'],
+];
+const K=590/422;
+const imgs={};for(const[,n]of SHOTS){if(!imgs[n]){const i=document.createElement('img');i.src=SRC(n);i.className='shot';scr.appendChild(i);imgs[n]=i}}
+const tap=el('tap',scr);const mark=el('mark',scr);
+const wx=kf([[11.4,1120],[12,1120],[72,1120]]);
+// A push-in on the command, otherwise close to still.
+const wScale=kf([[12,1],[19,1],[20.3,1.26],[24.2,1.26],[24.8,1],[100,1]]);
+const wPanY=kf([[19,0],[20.3,-30],[24.2,-30],[24.8,0],[100,0]]);
+function drawMain(t){
+ const v=Math.max(vis(t,11.7,72),vis(t,80.6,87.5));
+ main.style.opacity=v;
+ const rise=(1-out(seg(t,11.7,12.4)))*80+(t>80&&t<81.2?(1-out(seg(t,80.6,81.3)))*80:0);
+ const drift=Math.sin(t*.25)*5;
+ main.style.transform=`translate(${wx(t)}px,${136+rise+drift+wPanY(t)}px) scale(${wScale(t)})`;
+ main.style.display=v<=0?'none':'';if(v<=0)return;
+ let cur=0;for(let i=0;i<SHOTS.length;i++)if(t>=SHOTS[i][0])cur=i;
+ for(const n in imgs)imgs[n].style.opacity=0;
+ const[st,sn,tx,ty]=SHOTS[cur];const p=ease(seg(t,st,st+.36));
+ const prev=cur>0?SHOTS[cur-1][1]:null;
+ const slide=tx!==undefined;
+ if(prev&&p<1&&slide&&imgs[prev]!==imgs[sn]){imgs[prev].style.opacity=1;imgs[prev].style.transform=`translateX(${-p*150}px)`;imgs[prev].style.filter=`brightness(${1-p*.6})`}
+ const img=imgs[sn];img.style.opacity=(prev&&slide)?1:out(seg(t,st,st+.3));img.style.filter='none';
+ img.style.transform=(prev&&slide)?`translateX(${(1-p)*590}px)`:'none';img.style.zIndex=2;
+ if(prev&&imgs[prev]!==img)imgs[prev].style.zIndex=1;
+ // finger: lands on the next shot's tap point, just before it opens
+ tap.style.opacity=0;tap.style.zIndex=5;
+ const nx=SHOTS[cur+1];
+ if(nx&&nx[2]!==undefined&&t>nx[0]-.62&&t<nx[0]){const q=seg(t,nx[0]-.62,nx[0]);tap.style.left=nx[2]*K+'px';tap.style.top=nx[3]*K+'px';tap.style.opacity=Math.min(q*5,1-seg(q,.82,1));tap.style.transform=`scale(${1-.22*ease(seg(q,.45,.75))})`}
+ // highlight on the command text
+ const mv=vis(t,20.3,24.3);mark.style.opacity=mv;mark.style.zIndex=6;mark.style.left='8px';mark.style.top=(238*K)+'px';mark.style.width='574px';mark.style.height=(92*K)+'px';
+ if(t>=31&&t<38){const b=vis(t,32.2,37.6);mark.style.opacity=b;mark.style.borderColor='#FFC24A';mark.style.boxShadow='0 0 30px rgba(255,194,74,.35)';mark.style.left='8px';mark.style.top=(404*K)+'px';mark.style.width='574px';mark.style.height=(82*K)+'px'}else{mark.style.borderColor='#B9F558';mark.style.boxShadow='0 0 30px rgba(185,245,88,.35)'}
+}
+
+/* ---------- hook ---------- */
+const hookT=el('center',root,`<div class=term><span id=hk></span><span id=hc>▌</span></div>`);hookT.style.top='380px';
+const hook1=el('center',root,`<div class=h style="font-size:104px">Your agent is waiting on you.</div>`);hook1.style.top='490px';
+const hook2=el('center',root,`<div class=h style="font-size:104px">You’re not at your desk.</div>`);hook2.style.top='490px';
+const HK='agent › needs approval: npm test -- auth/login.test.ts';
+function drawHook(t){
+ hookT.style.opacity=vis(t,.2,6.9);
+ document.getElementById('hk').textContent=HK.slice(0,Math.floor(seg(t,.4,2)*HK.length));
+ document.getElementById('hc').style.opacity=(t*2%1)<.55?1:0;
+ hook1.style.opacity=vis(t,1.9,4.3);hook2.style.opacity=vis(t,4.3,6.9);
+ hook1.style.transform=`translateY(${(1-out(seg(t,1.9,2.4)))*30}px)`;hook2.style.transform=`translateY(${(1-out(seg(t,4.3,4.8)))*30}px)`;
+}
+
+/* ---------- reveal & end card ---------- */
+function brand(a,b,extra){const L=el('layer');const ic=document.createElement('img');ic.src='../icon-round.png';ic.className='icon';L.appendChild(ic);
+ const c=el('center',L,`<div class=h style="font-size:128px;letter-spacing:-.035em">T3 Watch</div>${extra}`);c.style.opacity=1;c.style.top='590px';
+ return{L,ic,c,a,b}}
+const rv=brand(7,12,`<div class=s style="font-size:48px;margin-top:22px;color:#D6DAE2">T3 Code, on your wrist.</div><div class=lab style="margin:30px 0 0">Open source · Unofficial</div>`);
+const ec=brand(127,133,`<div class=term style="font-size:50px;margin-top:26px">github.com/Himalpok1/t3-watch</div><div class=s style="margin-top:30px;font-size:34px">MIT licensed. Not affiliated with T3 Code or Ping.</div>`);
+function drawBrand(t,B){const v=vis(t,B.a,B.b,.5);B.L.style.opacity=v;if(v<=0)return;
+ const s=lerp(.72,1,out(seg(t,B.a,B.a+.7)))*(1+.02*seg(t,B.a,B.b));const size=340;
+ B.ic.style.width=B.ic.style.height=size+'px';B.ic.style.left=(960-size/2)+'px';B.ic.style.top='190px';B.ic.style.transform=`scale(${s})`;
+ const c=seg(t,B.a+.35,B.a+.95);B.c.style.opacity=out(c);B.c.style.transform=`translateY(${(1-out(c))*36}px)`}
+
+/* ---------- four controls ---------- */
+const ctrlH=el('center',root,`<div class=lab style="margin-bottom:14px">Control</div><div class=h style="font-size:72px">Everything else you’d reach for.</div>`);ctrlH.style.top='70px';
+const MINI=[['stop','Stop a run','Subtasks stop too.'],['models','Switch model','Across providers.'],['access','Change access','Raising it takes a second tap.'],['usage','Check limits','Read-only.']].map(([n,c,s],i)=>{
+ const m=el('mini',root);m.style.left=(135+i*420)+'px';m.style.top='292px';const w=makeWatch(m);const im=document.createElement('img');im.src=SRC(n);im.className='shot';im.style.opacity=1;w.querySelector('.screen').appendChild(im);
+ el('cap',m,c);el('sub',m,s);return{m,i}});
+function drawCtrl(t){ctrlH.style.opacity=vis(t,72.1,81);
+ for(const{m,i}of MINI){const a=72.5+i*.55;m.style.opacity=vis(t,a,81);m.style.transform=`translateY(${(1-out(seg(t,a,a+.5)))*60}px)`}}
+
+/* ---------- how it works ---------- */
+const hwL=el('layer');
+const hw1=el('center',hwL,`<div class=lab style="margin-bottom:14px">How it works</div><div class=h style="font-size:68px">watchOS blocks the WebSockets T3 clients need.</div>`);hw1.style.top='112px';
+const hw2=el('center',hwL,`<div class=lab style="margin-bottom:14px">How it works</div><div class=h style="font-size:68px">So a small helper holds that connection.</div>`);hw2.style.top='112px';
+const hw3=el('center',hwL,`<div class=lab style="margin-bottom:14px">How it works</div><div class=h style="font-size:68px">It runs on your machine, next to T3 Code.</div>`);hw3.style.top='112px';
+const NY=590;const NX={w:290,h:960,s:1630};
+const nW=el('node',hwL,'<b>Apple Watch</b><i>this app</i>');nW.style.left=NX.w+'px';nW.style.top=NY+'px';
+const nH=el('node',hwL,'<b>Helper</b><i>fixed routes only</i>');nH.style.left=NX.h+'px';nH.style.top=NY+'px';nH.style.borderColor='#B9F558';
+const nS=el('node',hwL,'<b>T3 Code</b><i>server + agents</i>');nS.style.left=NX.s+'px';nS.style.top=NY+'px';
+const eA=el('edge',hwL),eB=el('edge',hwL),eX=el('edge',hwL);
+for(const[e,a,b]of[[eA,NX.w+175,NX.h-175],[eB,NX.h+175,NX.s-175],[eX,NX.w+175,NX.s-175]]){e.style.left=a+'px';e.style.top=(NY-2)+'px';e.style.width=(b-a)+'px'}
+eA.style.background=eB.style.background='#B9F558';eX.style.background='#FF5A52';
+const xm=el('elab',hwL,'<span style="font-size:90px;line-height:1;color:#FF5A52;font-family:Inter;font-weight:700">×</span>');xm.style.left='960px';xm.style.top=(NY-58)+'px';
+const lA=el('elab',hwL,'HTTPS + push');lA.style.left=((NX.w+NX.h)/2)+'px';lA.style.top=(NY+36)+'px';lA.style.width='300px';lA.style.marginLeft='-150px';
+const lB=el('elab',hwL,'WebSocket');lB.style.left=((NX.h+NX.s)/2)+'px';lB.style.top=(NY+36)+'px';lB.style.width='300px';lB.style.marginLeft='-150px';
+const lC=el('center',hwL,`<div class=s style="margin:0">It listens on loopback. You choose the public HTTPS route, such as Tailscale Funnel.</div>`);lC.style.top='800px';
+const dots=[0,1,2,3].map(()=>el('dot',hwL));
+function drawHow(t){const a=87.5,b=101;const v=vis(t,a,b,.45);hwL.style.opacity=v;hwL.style.display=v<=0?'none':'';if(v<=0)return;
+ hw1.style.opacity=vis(t,a+.1,92);hw2.style.opacity=vis(t,92,96.4);hw3.style.opacity=vis(t,96.4,101);
+ nW.style.opacity=1;nS.style.opacity=1;
+ const h=out(seg(t,92.1,92.8));nH.style.opacity=h;nH.style.transform=`translateY(${(1-h)*-90}px)`;
+ const xv=out(seg(t,89,89.5))*(1-seg(t,91.8,92.2));eX.style.opacity=xv;xm.style.opacity=xv;eX.style.height='5px';
+ const e=out(seg(t,92.7,93.2));eA.style.opacity=eB.style.opacity=e;eA.style.transform=eB.style.transform=`scaleX(${e})`;
+ lA.style.opacity=lB.style.opacity=out(seg(t,93.1,93.5));lC.style.opacity=vis(t,96.8,101);
+ dots.forEach((d,i)=>{const ph=((t-93.3)*.42+i*.25)%1;if(t<93.3){d.style.opacity=0;return}
+  const x=NX.w+175+(NX.s-175-NX.w-175)*ph;const inNode=x>NX.h-175&&x<NX.h+175;d.style.opacity=inNode?0:1;d.style.left=x+'px';d.style.top=NY+'px'})}
+
+/* ---------- safety ---------- */
+const sfH=el('center',root,`<div class=lab style="margin-bottom:14px">Safety</div><div class=h style="font-size:72px">Powerful, so it’s locked down.</div>`);sfH.style.top='70px';
+const CK='<svg width="40" height="40" viewBox="0 0 40 40"><path d="M8 21l8 8 16-19" fill="none" stroke="#B9F558" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WR='<svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 5l17 30H3z" fill="none" stroke="#FFB04A" stroke-width="4" stroke-linejoin="round"/><path d="M20 16v9" stroke="#FFB04A" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="30" r="2.4" fill="#FFB04A"/></svg>';
+const SAFE=['Fixed routes only. No terminal, no file contents.','Pairing codes are one-time and last 5 minutes.','Device tokens are 256-bit and stored only as hashes.','“Always allow” stays on your phone.'].map((s,i)=>{const r=el('row',root,CK+`<span>${s}</span>`);r.style.top=(290+i*116)+'px';return r});
+const sfW=el('row warn',root,WR+`<span>A paired watch can start agents. Treat its token like shell access.</span>`);sfW.style.top='772px';
+function drawSafe(t){const a=101,b=112;sfH.style.opacity=vis(t,a,b);
+ SAFE.forEach((r,i)=>{const s=a+.7+i*.9;r.style.opacity=vis(t,s,b);r.style.transform=`translateX(${(1-out(seg(t,s,s+.4)))*-50}px)`});
+ const s=a+4.6;sfW.style.top='760px';sfW.style.opacity=vis(t,s,b);sfW.style.transform=`translateX(${(1-out(seg(t,s,s+.4)))*-50}px)`}
+
+/* ---------- install ---------- */
+const inH=el('center',root,`<div class=lab style="margin-bottom:12px">Install</div><div class=h style="font-size:64px">Self-hosted, in five steps.</div>`);inH.style.top='44px';
+const win=el('win',root);
+const inF=el('center',root,`<div class=s style="margin:0;font-size:35px">You’ll need T3 Code, Node 22+, a Mac with Xcode, and a paid Apple Developer account.</div>`);inF.style.top='914px';
+const LINES=[
+ ['# 1  Install the helper',0],['cd helper && npm install',1],
+ ['# 2  Give it a scoped T3 token (full command in the README)',0],['t3 auth session issue … --token-only > ~/.config/t3-watch-helper/t3-token',1],
+ ['# 3  Start it and give it an HTTPS route',0],['npm start',1],['tailscale funnel --bg --https=10000 http://127.0.0.1:8787',1],
+ ['# 4  Add your settings, then build to your watch in Xcode',0],['cp ../watch/Config.local.xcconfig.example ../watch/Config.local.xcconfig',1],
+ ['# 5  Pair: type the code on your watch',0],['npm run pair',1]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function drawInstall(t){const a=112,b=127;const v=vis(t,a,b,.4);inH.style.opacity=v;win.style.opacity=v;win.style.display=v<=0?'none':'';inF.style.opacity=vis(t,a+.3,b);if(v<=0)return;
+ let clock=a+.6,html='';const speed=46;
+ for(const[s,cmd]of LINES){const dur=cmd?Math.max(.35,s.length/speed):.1;const p=seg(t,clock,clock+dur);
+  if(t<clock)break;const shown=cmd?s.slice(0,Math.ceil(p*s.length)):s;
+  html+=cmd?`<span style="color:#7C818C">$ </span><span style="color:#F4F5F7">${esc(shown)}</span>\n`:`<span style="color:#B9F558">${esc(shown)}</span>\n`;clock+=dur+(cmd?.42:.16)}
+ win.innerHTML=html}
+
+/* ---------- master ---------- */
+window.seek=function(t){
+ drawHook(t);drawBrand(t,rv);drawBrand(t,ec);drawMain(t);drawCtrl(t);drawHow(t);drawSafe(t);drawInstall(t);
+ for(const x of TXT){const v=vis(t,x.a,x.b);x.e.style.opacity=v;x.e.style.display=v<=0?'none':'';if(v<=0)continue;
+  const h=x.e.offsetHeight;x.e.style.top=(540-h/2)+'px';x.e.style.transform=`translateY(${(1-out(seg(t,x.a,x.a+.45)))*26}px)`}
+};
+if(!location.search.includes('render')){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${s})`;const t0=performance.now();(function l(){seek(((performance.now()-t0)/1000)%VIDEO.duration);requestAnimationFrame(l)})()}
+else seek(0);
+</script></body></html>

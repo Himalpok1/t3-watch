@@ -1,0 +1,22 @@
+# Build output
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+node_modules/
+
+# Private, machine-specific settings
+watch/Config.local.xcconfig
+scripts/local/
+.m4.conf
+.remote-device/
+
+# Secrets
+*.p8
+.env
+t3-token
+
+# Video render output (the finished MP4 lives in docs/media/)
+docs/media/video/node_modules
+docs/media/video/frames/
+docs/media/video/stills/

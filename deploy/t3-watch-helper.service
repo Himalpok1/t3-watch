@@ -1,0 +1,19 @@
+# Keeps the helper running. Install as a systemd user service:
+#   1. Replace /path/to/t3-watch below with your clone's location.
+#   2. cp deploy/t3-watch-helper.service ~/.config/systemd/user/
+#   3. systemctl --user daemon-reload && systemctl --user enable --now t3-watch-helper
+#   4. loginctl enable-linger "$USER"     # keeps it running while you're logged out
+[Unit]
+Description=T3 Watch helper
+After=network-online.target
+
+[Service]
+WorkingDirectory=/path/to/t3-watch/helper
+ExecStart=/usr/bin/env node node_modules/tsx/dist/cli.mjs src/main.ts serve
+Restart=always
+RestartSec=5
+EnvironmentFile=-%h/.config/t3-watch-helper/env
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
