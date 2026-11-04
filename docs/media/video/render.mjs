@@ -1,9 +1,9 @@
-// Renders the explainer to frames, then to MP4. Needs playwright-core, Chromium and ffmpeg.
+// Renders the explainer to frames, then to MP4 with its soundtrack. Needs playwright-core, Chromium and ffmpeg.
 //   node render.mjs                      full render to ../t3-watch-explainer.mp4
 //   node render.mjs --frames 8.5,20,33   stills to ./stills/, for checking
 // Env: CHROME (browser path), WORKERS (default 6), FPS (default 30), OUT (frame folder).
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -59,8 +59,13 @@ await Promise.all(Array.from({ length: workers }, async () => {
   }
 }));
 await browser.close();
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', join(out, '%06d.jpg'),
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+// With work/mix.wav from mix.py the film gets its soundtrack. The default AAC coder put a loud
+// 4-sample spike in this mix, and the fast coder doesn't, so check the true peak on the export.
+// CRF keeps it under GitHub's 10 MB attachment limit.
+const mix = join(here, 'work', 'mix.wav');
+const audio = existsSync(mix) ? ['-i', mix, '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', '160k', '-shortest'] : [];
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', join(out, '%06d.jpg'), ...audio,
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', process.env.CRF ?? '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
   join(here, '..', 't3-watch-explainer.mp4')], { stdio: 'inherit' });
 rmSync(out, { recursive: true, force: true });
 console.log('done');

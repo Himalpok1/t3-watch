@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="docs/media/t3-watch-explainer.mp4"><img src="docs/media/preview.gif" width="640" alt="T3 Watch approving a command, from the explainer video"></a><br>
-  <a href="docs/media/t3-watch-explainer.mp4"><b>▶ Watch the full explainer</b></a>
+  <a href="docs/media/t3-watch-explainer.mp4"><b>▶ Watch the full explainer, with narration</b></a>
 </p>
 
 > **Unofficial.** A community project, not affiliated with or endorsed by [T3 Code](https://github.com/pingdotgg/t3code), Ping or Apple.
@@ -200,4 +200,4 @@ The simulator allows networking a real watch blocks, so only a real watch proves
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code and docs. The narration and music in the explainer video aren't covered by it. See the [video credits](docs/media/video/README.md#credits).

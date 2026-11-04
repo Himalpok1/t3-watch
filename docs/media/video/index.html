@@ -48,6 +48,7 @@
 <div id="root"></div>
 <div class="vig"></div>
 </div>
+<script src="vo-timing.js"></script>
 <script>
 /* BEAT SHEET (seconds). Silent film: on-screen text carries the story.
    0    hook: an agent is waiting, you are away
@@ -65,7 +66,9 @@
    101  safety
    112  install
    127  end card */
-const VIDEO={w:1920,h:1080,duration:133};window.VIDEO=VIDEO;
+const VIDEO={w:1920,h:1080,duration:window.VO_DURATION||133};window.VIDEO=VIDEO;
+// Real time to scene time, so the action lands on the narration (see build_timing.py).
+const sceneTime=r=>{const k=window.VO_WARP;if(!k)return r;let i=1;while(i<k.length-1&&r>k[i][0])i++;const[a,va]=k[i-1],[b,vb]=k[i];return va+(vb-va)*clamp((r-a)/(b-a))};
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ease=x=>(x=clamp(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
 const out=x=>1-Math.pow(1-clamp(x),3);
@@ -222,7 +225,8 @@ function drawInstall(t){const a=112,b=127;const v=vis(t,a,b,.4);inH.style.opacit
  win.innerHTML=html}
 
 /* ---------- master ---------- */
-window.seek=function(t){
+window.seek=function(real){
+ const t=sceneTime(real);
  drawHook(t);drawBrand(t,rv);drawBrand(t,ec);drawMain(t);drawCtrl(t);drawHow(t);drawSafe(t);drawInstall(t);
  for(const x of TXT){const v=vis(t,x.a,x.b);x.e.style.opacity=v;x.e.style.display=v<=0?'none':'';if(v<=0)continue;
   const h=x.e.offsetHeight;x.e.style.top=(540-h/2)+'px';x.e.style.transform=`translateY(${(1-out(seg(t,x.a,x.a+.45)))*26}px)`}

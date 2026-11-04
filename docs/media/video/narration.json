@@ -1,0 +1,226 @@
+{
+  "voice": {
+    "id": "hpp4J3VqNfWAUOO0d1Us",
+    "name": "Bella - Professional, Bright, Warm",
+    "model": "eleven_multilingual_v2"
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "at": 0.4,
+      "text": "Your coding agent just stopped, and it needs an answer before it can carry on. And you're nowhere near your desk.",
+      "anchors": [
+        [
+          1.9,
+          "and it needs"
+        ],
+        [
+          4.3,
+          "And you're"
+        ]
+      ]
+    },
+    {
+      "id": "reveal",
+      "at": 7,
+      "text": "This is T3 Watch: an open source, unofficial Apple Watch client for T3 Code.",
+      "anchors": []
+    },
+    {
+      "id": "threads",
+      "at": 12,
+      "text": "Every thread is right on your wrist: what needs you, what's running, and what failed. Tap one to see what it's asking.",
+      "anchors": [
+        [
+          18.4,
+          "Tap one"
+        ]
+      ]
+    },
+    {
+      "id": "approve",
+      "at": 19,
+      "text": "You get the exact command the agent wants to run, so you know what you're agreeing to. A second tap confirms it, and a stale tap does nothing. Then the agent carries on, and so do you.",
+      "anchors": [
+        [
+          24.6,
+          "A second"
+        ],
+        [
+          28.2,
+          "Then the"
+        ]
+      ]
+    },
+    {
+      "id": "blocked",
+      "at": 31,
+      "text": "Risky requests stay on your phone. Approve is refused for safety checks, and for anything too long to show in full. Declining always works.",
+      "anchors": []
+    },
+    {
+      "id": "question",
+      "at": 38,
+      "text": "When an agent has a question, you pick an answer, then check your choices before you send them.",
+      "anchors": [
+        [
+          42.4,
+          "then check"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "at": 46,
+      "text": "You can reply by voice too. Everything you say is read back before it goes, so a mishearing gets caught, and you're warned if the agent has full access.",
+      "anchors": [
+        [
+          50.2,
+          "Everything"
+        ]
+      ]
+    },
+    {
+      "id": "new",
+      "at": 55,
+      "text": "Or start something new from anywhere. Pick a project. Speak a prompt. Choose its access. And it's running.",
+      "anchors": [
+        [
+          57.4,
+          "Pick a"
+        ],
+        [
+          59.8,
+          "Speak a"
+        ],
+        [
+          62.2,
+          "Choose its"
+        ],
+        [
+          64.4,
+          "And it's"
+        ]
+      ]
+    },
+    {
+      "id": "projects",
+      "at": 66,
+      "text": "You can add projects too: a new folder, an existing one, or a GitHub repository to clone.",
+      "anchors": [
+        [
+          69,
+          "or a GitHub"
+        ]
+      ]
+    },
+    {
+      "id": "control",
+      "at": 72,
+      "text": "You can stop a run, switch models, change a thread's access, and check your limits.",
+      "anchors": [
+        [
+          72.5,
+          "stop a"
+        ],
+        [
+          73.05,
+          "switch"
+        ],
+        [
+          73.6,
+          "change"
+        ],
+        [
+          74.15,
+          "and check"
+        ]
+      ]
+    },
+    {
+      "id": "complication",
+      "at": 81,
+      "text": "And the number of threads that need you sits right on your watch face.",
+      "anchors": []
+    },
+    {
+      "id": "how",
+      "at": 87.5,
+      "text": "Here's how it works. Apple Watch apps can't open the WebSockets that T3 clients need. So a small helper holds that connection, and gives the watch a short list of fixed routes. It runs on your own machine, right next to T3 Code.",
+      "anchors": [
+        [
+          89,
+          "Apple Watch apps"
+        ],
+        [
+          92,
+          "So a small"
+        ],
+        [
+          96.4,
+          "It runs"
+        ]
+      ]
+    },
+    {
+      "id": "safety",
+      "at": 101,
+      "text": "That's powerful, so it's locked down. No terminal, no file contents. Pairing codes work once, and expire in five minutes. Tokens are stored only as hashes. Always-allow stays on your phone. But a paired watch can start agents, so treat its token like shell access.",
+      "anchors": [
+        [
+          101.7,
+          "No terminal"
+        ],
+        [
+          102.6,
+          "Pairing"
+        ],
+        [
+          103.5,
+          "Tokens"
+        ],
+        [
+          104.4,
+          "Always"
+        ],
+        [
+          105.6,
+          "But a"
+        ]
+      ]
+    },
+    {
+      "id": "install",
+      "at": 112,
+      "text": "It's self-hosted, in five steps. Install the helper. Give it a T3 token. Start it behind an HTTPS route. Build the app to your watch in Xcode. Then pair it with a one-time code. You'll need a Mac, and a paid Apple Developer account.",
+      "anchors": [
+        [
+          112.6,
+          "Install"
+        ],
+        [
+          113.8,
+          "Give it"
+        ],
+        [
+          116.07,
+          "Start it"
+        ],
+        [
+          118.76,
+          "Build"
+        ],
+        [
+          121.03,
+          "Then pair"
+        ]
+      ]
+    },
+    {
+      "id": "end",
+      "at": 127.3,
+      "text": "It's MIT licensed, and not affiliated with T3 Code. Find it on GitHub.",
+      "anchors": []
+    }
+  ]
+}
