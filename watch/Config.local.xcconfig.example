@@ -1,0 +1,11 @@
+// Copy to watch/Config.local.xcconfig (gitignored) and fill in your own values.
+// `//` starts a comment in xcconfig, so the URL's slashes are split with $().
+
+// Your helper's public HTTPS address. A real watch can't reach loopback or your LAN reliably.
+T3_HELPER_BASE_URL = https:/$()/your-machine.your-tailnet.ts.net:10000
+
+// A bundle ID you control. The widget and UI-test targets add their own suffix.
+T3_BUNDLE_ID = com.yourname.t3watch
+
+// Your 10-character Apple Team ID, from developer.apple.com/account.
+DEVELOPMENT_TEAM = ABCDE12345
